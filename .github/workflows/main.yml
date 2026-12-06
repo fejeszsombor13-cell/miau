@@ -2,11 +2,11 @@ name: Build Rootless DEB
 on: [push]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Setup Theos
-        uses: ProcursusTeam/setup-theos@v2
+        uses: beerpiss/theos-action@v1
       - name: Build DEB
         run: make package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
