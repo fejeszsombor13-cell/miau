@@ -1,1 +1,10 @@
+Package: com.example.amelock
+Name: AmeLock
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Material You / AmeOS style dark glass lock screen, home screen and animated charging effect.
+Maintainer: Your Name <you@example.com>
+Author: Your Name <you@example.com>
+Section: Tweaks
+Depends: firmware (>= 16.0), mobilesubstrate
 
