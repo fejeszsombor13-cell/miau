@@ -1,0 +1,15 @@
+name: Build Rootless DEB
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Tweak with Theos
+        uses: theos/theos-action@v1
+        with:
+          sdk-version: '16.5'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AmeLock-DEB
+          path: packages/*.deb
