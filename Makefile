@@ -22,3 +22,5 @@ AmeLock_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unused-variable
 AmeLock_FRAMEWORKS = UIKit QuartzCore CoreGraphics
 
 include $(THEOS_MAKE_PATH)/tweak.mk
+AmeLock_LDFLAGS += -Wl,-undefined,dynamic_lookup
+AmeLock_FRAMEWORKS = UIKit QuartzCore
