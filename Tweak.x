@@ -345,7 +345,7 @@ static const void *kLSBatteryAccentKey = &kLSBatteryAccentKey;
 - (void)_gradientTick:(CADisplayLink *)link {
     CFTimeInterval timestamp = link.timestamp;
     if (_lastTimestamp > 0) {
-        CFimeInterval delta = timestamp - _lastTimestamp;
+        CFTimeInterval delta = timestamp - _lastTimestamp;
         // Teljes körforgás ~26 másodperc alatt — lágy, nyugodt átmenet.
         _hue = fmod(_hue + delta / 26.0, 1.0);
     }
@@ -1725,11 +1725,6 @@ static void LSStyleClockLabel(UILabel *label, BOOL isTime, UIColor *accent) {
 // =============================================================================
 //  MARK: - LSStatusBarTapHelper — háromkoppintás-figyelés az állapotsoron
 // =============================================================================
-
-@interface LSStatusBarTapHelper : NSObject
-+ (void)installOnView:(UIView *)view;
-+ (void)scan;
-@end
 
 
 @implementation LSStatusBarTapHelper
