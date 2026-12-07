@@ -151,6 +151,7 @@ static const void *kLSDockGlassKey     = &kLSDockGlassKey;
 static const void *kLSDockAccentKey    = &kLSDockAccentKey;
 static const void *kLSClockAccentKey   = &kLSClockAccentKey;
 static const void *kLSStatusBarTapKey  = &kLSStatusBarTapKey;
+static const void *kLSBatteryAccentKey = &kLSBatteryAccentKey;
 
 // =============================================================================
 //  MARK: - LSAccentManager — kiemelő szín, előbeállítások, színátmenet motor
@@ -342,7 +343,7 @@ static const void *kLSStatusBarTapKey  = &kLSStatusBarTapKey;
 }
 
 - (void)_gradientTick:(CADisplayLink *)link {
-    CFimeInterval timestamp = link.timestamp;
+    CFTimeInterval timestamp = link.timestamp;
     if (_lastTimestamp > 0) {
         CFimeInterval delta = timestamp - _lastTimestamp;
         // Teljes körforgás ~26 másodperc alatt — lágy, nyugodt átmenet.
@@ -1328,7 +1329,7 @@ static void LSStyleClockLabel(UILabel *label, BOOL isTime, UIColor *accent) {
     _contentStack.frame = CGRectMake(16.0, 16.0, contentWidth, 10.0);
     [_contentStack layoutIfNeeded];
 
-    CGSize fit = [_contentStack systemLayoutSizeFittingSize:CGSizeMake(contentWidth, UIView.layoutFittingCompressedSize.height)
+    CGSize fit = [_contentStack systemLayoutSizeFittingSize:CGSizeMake(contentWidth, UILayoutFittingCompressedSize.height)
                               withHorizontalFittingPriority:UILayoutPriorityRequired
                                     verticalFittingPriority:UILayoutPriorityFittingSizeLevel];
     CGFloat height = ceil(fit.height) + 32.0;
